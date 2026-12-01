@@ -59,6 +59,7 @@ const sites = [
   ['/bro', path.join(root, 'my-bros-birthday-main')],
   ['/ritika', path.join(root, "Ritika_mam's_stuff")],
   ['/sri', path.join(root, 'Sri_bday')],
+  ['/anugrah', path.join(root, 'Anugrah')],
   ['/papa', path.join(root, "papa's_b'day", 'data')]
 ];
 

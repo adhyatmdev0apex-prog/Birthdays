@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1544">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Happy 1st Birthday, Anugrah! A magical storybook birthday adventure for our littlest prince turning ONE on 1 December.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+  <title>Anugrah Turns ONE! — Happy 1st Birthday 🎂🎈</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Zero-dependency instant Entry Gate + Preloader styles -->
+  <style id="exp-preloader-css">
+    body { margin: 0; background: #1c1544; color: #fffaf0; overflow: hidden; }
+    #app { visibility: hidden; opacity: 0; transition: opacity 0.7s ease; }
+
+    #entry-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10002;
+      background: radial-gradient(circle at 50% 38%, #523496 0%, #2b1d63 52%, #18103a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom)) 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.7s ease, transform 0.7s ease, filter 0.7s ease;
+    }
+
+    #entry-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .entry-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 216, 77, 0.3) 0%, rgba(255, 158, 196, 0.16) 52%, transparent 74%);
+      filter: blur(46px);
+      pointer-events: none;
+      animation: shellPulse 3.2s ease-in-out infinite alternate;
+    }
+
+    .entry-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .entry-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7cc 0%, #ffd84d 58%, #f59e0b 100%);
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 12px 34px rgba(255, 216, 77, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #5b2d00;
+      margin-bottom: 18px;
+      position: relative;
+      animation: shellBounce 2.4s ease-in-out infinite;
+    }
+
+    .entry-badge::before {
+      content: "👑";
+      position: absolute;
+      top: -22px;
+      font-size: 28px;
+    }
+
+    .entry-eyebrow {
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #ffd84d;
+      margin-bottom: 10px;
+    }
+
+    .entry-title {
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: clamp(32px, 8.5vw, 48px);
+      font-weight: 600;
+      color: #fffaf0;
+      line-height: 1.15;
+      margin: 0 0 10px 0;
+      text-shadow: 0 6px 22px rgba(14, 6, 40, 0.5);
+    }
+
+    .entry-sub {
+      font-family: "Quicksand", system-ui, sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #e4d8fa;
+      margin: 0 0 26px 0;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ffd84d 0%, #ff9ec4 100%);
+      border: 2.5px solid #ffffff;
+      color: #3a1900;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(14, 6, 40, 0.45), 0 0 28px rgba(255, 216, 77, 0.42);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .enter-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 16px 38px rgba(14, 6, 40, 0.55), 0 0 36px rgba(255, 216, 77, 0.6);
+    }
+
+    /* Preloader */
+    #experience-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #442a84 0%, #1c1544 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+    }
+
+    #experience-preloader.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .exp-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 330px;
+    }
+
+    .exp-celestial-orb {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .orb-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 216, 77, 0.65);
+      animation: orbRotate 10s linear infinite;
+    }
+
+    .orb-ring-inner {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 2px solid #ff9ec4;
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      animation: orbRotateRev 4s linear infinite;
+    }
+
+    .orb-core { font-size: 28px; }
+
+    .exp-eyebrow {
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: #ffd84d;
+      margin-bottom: 8px;
+    }
+
+    .exp-title {
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 23px;
+      font-weight: 600;
+      color: #fffaf0;
+      margin: 0 0 18px 0;
+    }
+
+    .exp-progress-container {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .exp-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff9ec4, #ffd84d, #7ef2c2);
+      border-radius: 99px;
+      transition: width 0.2s ease;
+    }
+
+    .exp-status-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Quicksand", system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #dfd4f5;
+    }
+
+    .exp-status-pct { color: #ffd84d; }
+
+    @keyframes shellPulse { 0% { transform: scale(0.92); opacity: 0.6; } 100% { transform: scale(1.14); opacity: 1; } }
+    @keyframes shellBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes orbRotate { to { transform: rotate(360deg); } }
+    @keyframes orbRotateRev { to { transform: rotate(-360deg); } }
+  </style>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/atmosphere.css">
+  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/memories.css">
+  <link rel="stylesheet" href="css/celebration.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Click to Enter Storybook Gate -->
+  <div id="entry-screen" role="dialog" aria-modal="true" aria-label="Enter Anugrah's 1st Birthday">
+    <div class="entry-glow" aria-hidden="true"></div>
+    <div class="entry-content">
+      <div class="entry-badge" aria-hidden="true">1</div>
+      <div class="entry-eyebrow">1 DECEMBER • 1ST BIRTHDAY</div>
+      <h1 class="entry-title">Anugrah Turns ONE! 🎈</h1>
+      <p class="entry-sub">Tap to unwrap balloons, chocolates &amp; cutest memories 🧸🎧</p>
+      <button id="enter-btn" class="enter-btn" type="button">
+        <span>Open the Storybook</span>
+        <span>✨ →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Instant Preloader -->
+  <div id="experience-preloader" role="status" aria-live="polite">
+    <div class="exp-content">
+      <div class="exp-celestial-orb" aria-hidden="true">
+        <div class="orb-ring-outer"></div>
+        <div class="orb-ring-inner"></div>
+        <div class="orb-core">🧸</div>
+      </div>
+      <div class="exp-eyebrow">GETTING THE PARTY READY</div>
+      <h1 class="exp-title">Anugrah's Big Day…</h1>
+      <div class="exp-progress-container">
+        <div id="exp-progress-bar" class="exp-progress-bar"></div>
+      </div>
+      <div class="exp-status-row">
+        <span id="exp-status-text">Blowing up sunny balloons 🎈…</span>
+        <span id="exp-status-pct" class="exp-status-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Magical Storybook Atmosphere -->
+  <div id="sky-mood" aria-hidden="true"></div>
+  <div class="rainbow-arc" aria-hidden="true"></div>
+  <div class="ambient-haze" aria-hidden="true"></div>
+  <div class="storybook-clouds" aria-hidden="true"></div>
+  <div id="stars" class="stars" aria-hidden="true"></div>
+  <div id="particles" class="particles-container" aria-hidden="true"></div>
+  <div id="balloons-layer" class="balloons-layer" aria-label="Floating interactive balloons"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div id="fireworks-layer" aria-hidden="true"></div>
+
+  <!-- Minimal Storybook Progress & Controls -->
+  <div class="story-progress-track" aria-hidden="true">
+    <div id="story-progress-fill" class="story-progress-fill"></div>
+  </div>
+
+  <div id="hud-left" class="hud-left">
+    <button id="hud-back-btn" class="hud-btn hidden-btn" type="button" aria-label="Previous page" title="Previous page">←</button>
+    <span id="hud-pill" class="hud-pill">01/11</span>
+  </div>
+
+  <button id="audio-toggle" class="audio-toggle" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+    <span id="audio-icon">♪</span>
+  </button>
+
+  <div id="app" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
